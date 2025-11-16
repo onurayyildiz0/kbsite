@@ -1,0 +1,232 @@
+.gallery-section {
+    padding: 80px 20px;
+    background: linear-gradient(to bottom right, #fdf2f8, #faf5ff, #fdf2f8);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.hearts-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.floating-heart {
+    position: absolute;
+    color: rgb(249, 168, 212);
+    opacity: 0.2;
+    animation: floatHeart linear infinite;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(180deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(360deg);
+    }
+}
+
+.gallery-title {
+    font-size: 3rem;
+    color: #be185d;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(190, 24, 93, 0.1);
+    animation: fadeIn 1s ease-out;
+    position: relative;
+    z-index: 10;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gallery-subtitle {
+    font-size: 1.2rem;
+    color: #9333ea;
+    text-align: center;
+    font-weight: 500;
+    margin-bottom: 50px;
+    animation: blurToFocus 3s ease-out forwards;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    max-width: 700px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+@keyframes blurToFocus {
+    0% {
+        filter: blur(10px);
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    50% {
+        filter: blur(5px);
+        opacity: 0.5;
+    }
+
+    100% {
+        filter: blur(0);
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.film-strip-container {
+    width: 100%;
+    max-width: 450px;
+    height: 600px;
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+    border-radius: 24px;
+    box-shadow: 0 25px 60px rgba(190, 24, 93, 0.15);
+    border: 4px solid rgba(255, 255, 255, 0.8);
+}
+
+.film-strip {
+    display: flex;
+    flex-direction: column;
+    animation: scrollUp 60s linear infinite;
+}
+
+.film-strip:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scrollUp {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-50%);
+    }
+}
+
+.film-frame {
+    width: 100%;
+    height: 600px;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    background-color: #f5f5f5;
+}
+
+.film-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .gallery-section {
+        padding: 60px 20px;
+    }
+
+    .gallery-title {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+
+    .gallery-subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+        line-height: 1.7;
+    }
+
+    .film-strip-container {
+        max-width: 400px;
+        height: 550px;
+    }
+
+    .film-frame {
+        height: 550px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .gallery-section {
+        padding: 50px 15px;
+    }
+
+    .gallery-title {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .gallery-subtitle {
+        font-size: 1rem;
+        margin-bottom: 30px;
+        letter-spacing: 0.5px;
+        line-height: 1.6;
+    }
+
+    .film-strip-container {
+        max-width: 340px;
+        height: 500px;
+        border-radius: 20px;
+        border-width: 3px;
+    }
+
+    .film-frame {
+        height: 500px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .gallery-section {
+        padding: 40px 10px;
+    }
+
+    .gallery-title {
+        font-size: 1.75rem;
+        margin-bottom: 10px;
+    }
+
+    .gallery-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 25px;
+        letter-spacing: 0.3px;
+        line-height: 1.5;
+    }
+
+    .film-strip-container {
+        max-width: 100%;
+        height: 450px;
+        border-radius: 16px;
+    }
+
+    .film-frame {
+        height: 450px;
+    }
+}
