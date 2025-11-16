@@ -1,8 +1,14 @@
 import { useState, useEffect } from 'react';
+import { Virtual } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
+
+// Import Swiper styles
+import 'swiper/css';
+import 'swiper/css/virtual';
 
 const Hero = () => {
     // 🎉 8 Kasım 2024 - Sevgili olduğumuz gün 💕
-    const startDate = new Date('2024-11-08');
+    const startDate = new Date('2022-03-10');
 
     const [timeElapsed, setTimeElapsed] = useState({
         years: 0,
@@ -10,6 +16,10 @@ const Hero = () => {
         days: 0,
         totalDays: 0
     });
+
+    const slides = Array.from({ length: 1000 }).map(
+        (el, index) => `Slide ${index + 1}`
+    );
 
     useEffect(() => {
         const calculateTime = () => {
@@ -113,6 +123,14 @@ const Hero = () => {
                             <div className="text-gray-600 mt-3 font-poppins text-lg">Gün</div>
                         </div>
                     </div>
+
+                    <Swiper modules={[Virtual]} spaceBetween={50} slidesPerView={3} virtual>
+                        {slides.map((slideContent, index) => (
+                            <SwiperSlide key={slideContent} virtualIndex={index}>
+                                {slideContent}
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
 
                     <div style={{ paddingTop: '10px', paddingBottom: '10px', marginTop: '10px', marginBottom: '10px' }} className="bg-gradient-to-r from-pink-200 to-purple-200 rounded-2xl p-6">
                         <p className="text-2xl md:text-3xl font-dancing text-gray-700">
